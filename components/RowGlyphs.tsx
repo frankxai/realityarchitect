@@ -35,9 +35,9 @@ export function ProofGlyph({ kind }: { kind: "local" | "export" | "open" }) {
             y="12.4"
             textAnchor="middle"
             fill="currentColor"
-            fontSize="5.4"
+            fontSize="7"
             fontFamily="ui-monospace, Consolas, monospace"
-            letterSpacing="0.4"
+            letterSpacing="0.2"
           >
             MIT
           </text>
@@ -56,7 +56,7 @@ export function ProofGlyph({ kind }: { kind: "local" | "export" | "open" }) {
  */
 export function PathRail({ step, live }: { step: 1 | 2 | 3; live: boolean }) {
   return (
-    <svg className={styles.rail} viewBox="0 0 56 14" fill="none" aria-hidden="true" focusable="false">
+    <svg className={styles.rail} viewBox="0 0 60 14" fill="none" aria-hidden="true" focusable="false">
       <path d="M4 7h48" stroke="currentColor" strokeWidth="1" strokeOpacity="0.35" />
       {[1, 2, 3].map((n) => {
         const current = n === step;
