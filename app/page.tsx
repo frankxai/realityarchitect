@@ -47,7 +47,6 @@ const PROOF = [
   ['Open standard', 'MIT licensed, and readable by the agents you already use.'],
 ]
 
-// The hero keeps one short sentence so the export proof reaches the first phone screen; the full description stays in metadata.
 const HERO_SUB = 'Author the scene you are building toward, plan the reps and bold moves that reach it, and keep an honest record. It stays in your browser and exports to reality.md and soul.md.'
 
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg'
@@ -55,26 +54,38 @@ const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible
 export default function Home() {
   return (
     <>
-      <section className="observatory-hero relative -mx-5 isolate overflow-hidden px-5 pb-20 pt-14 sm:pb-24 sm:pt-20">
+      <section className="observatory-hero relative -mx-5 isolate overflow-hidden px-5 pb-20 sm:pb-24">
         <HomeAtmosphere />
-        {/* Three grid children so a phone reads promise → export proof → facts, while desktop keeps the
-            two columns: copy and facts on the left, the export preview spanning both rows on the right. */}
         <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-x-12 lg:gap-y-9">
-          <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p className="font-mono text-xs font-semibold tracking-[0.04em] text-accent">A practice for the life you are building</p>
-            <h1 className="mt-5 max-w-[16ch] text-5xl font-medium leading-[1.04] tracking-[-0.055em] text-ink sm:text-6xl lg:text-[4.4rem]">
-              {site.headline}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{HERO_SUB}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/threshold" className={`hero-primary rounded-full bg-dawn px-6 py-3.5 text-center font-semibold text-bg focus-visible:ring-accent ${focusRing}`}>Write your first scene</Link>
-              {/* Phones already carry a Studio shortcut in the header, so the hero keeps one action there. */}
-              <Link href="/studio" className={`hero-secondary rounded-full border border-border bg-bg/40 px-6 py-3.5 text-center font-medium text-ink hover:border-dawn/60 focus-visible:ring-dawn max-sm:hidden ${focusRing}`}>Open the Studio</Link>
+          <div className="entry-stage lg:col-span-2">
+            <div className="entry-aperture" aria-hidden="true">
+              <Image
+                src={apertureDawn}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 720px, (min-width: 768px) 72vw, 100vw"
+                loading="eager"
+                fetchPriority="high"
+                placeholder="blur"
+                className="object-cover"
+              />
             </div>
-            <p className="mt-4 text-sm text-muted">No account. Opens the Imaginal Act.</p>
-            <p className="mt-2 text-sm text-muted">
-              Building AI systems for that life? <Link href="/assess" className="text-accent underline-offset-4 hover:underline">Find your first system gap</Link>.
-            </p>
+            <div className="entry-copy">
+              <p className="font-mono text-xs font-semibold tracking-[0.04em] text-accent">A practice for the life you are building</p>
+              <h1 className="mt-3 max-w-[16ch] text-[clamp(2.4rem,10.4vw,3rem)] font-medium leading-[1.04] tracking-[-0.055em] text-ink sm:text-6xl lg:text-[4.4rem]">
+                {site.headline}
+              </h1>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link href="/threshold" className={`hero-primary rounded-full bg-dawn px-6 py-3.5 text-center font-semibold text-bg focus-visible:ring-accent ${focusRing}`}>Write your first scene</Link>
+                {/* Phones already carry a Studio shortcut in the header, so the hero keeps one action there. */}
+                <Link href="/studio" className={`hero-secondary rounded-full border border-border bg-bg/40 px-6 py-3.5 text-center font-medium text-ink hover:border-dawn/60 focus-visible:ring-dawn max-sm:hidden ${focusRing}`}>Open the Studio</Link>
+              </div>
+              <p className="mt-4 text-sm text-muted">No account. Opens the Imaginal Act.</p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{HERO_SUB}</p>
+              <p className="mt-2 text-sm text-muted">
+                Building AI systems for that life? <Link href="/assess" className="text-accent underline-offset-4 hover:underline">Find your first system gap</Link>.
+              </p>
+            </div>
           </div>
 
           <dl className="divide-y divide-border border-y border-border max-lg:order-2 lg:col-start-1 lg:row-start-2 lg:self-start">
@@ -86,8 +97,7 @@ export default function Home() {
             ))}
           </dl>
 
-          <div className="artifact-glass relative rounded-[1.75rem] border border-border p-5 sm:p-7 max-lg:order-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-            <div className="aperture-scene mb-6" aria-hidden="true"><Image src={apertureDawn} alt="" fill sizes="(min-width: 1024px) 460px, (min-width: 640px) 90vw, 100vw" placeholder="blur" className="aperture-image object-cover" /></div>
+          <div className="artifact-glass relative rounded-[1.75rem] border border-border p-5 sm:p-7 max-lg:order-1 lg:col-start-2 lg:row-start-2 lg:self-start">
             <div className="flex items-center justify-between gap-4 border-b border-border pb-4">
               <div>
                 <p className="font-mono text-[0.66rem] tracking-[0.04em] text-accent">Export preview</p>

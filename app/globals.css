@@ -155,8 +155,30 @@ button { cursor: pointer; }
 .observatory-grain { position: absolute; inset: 0; opacity: .13; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.2' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); }
 .atmosphere-control { position: absolute; right: 1.25rem; bottom: 1.25rem; display: flex; min-height: 44px; align-items: center; gap: .75rem; border: 1px solid #ffffff18; border-radius: 99px; padding: .5rem .9rem; color: var(--color-muted); font-size: .75rem; background: #06070c99; }
 .artifact-glass { background: linear-gradient(145deg, #ffffff0d, transparent 38%), #0d0f18e8; box-shadow: inset 0 1px #ffffff16, inset 0 -1px #e8d5ad08, 0 40px 90px #0005; backdrop-filter: blur(24px); }
-.aperture-scene { height: 12rem; position: relative; overflow: hidden; border-radius: 1rem; background: radial-gradient(ellipse at 60% 95%, #e8d5ad30, transparent 60%), linear-gradient(145deg, #111522, #080a10); }
-.aperture-image { object-position: 65% 52%; }
+/* Keep artwork and text in separate reading areas on a phone. The same
+   image becomes the right-hand light source in the wider composition. */
+.entry-stage { position: relative; isolation: isolate; margin-inline: -1.25rem; }
+.entry-aperture {
+  position: relative;
+  height: clamp(11rem, 49vw, 19rem);
+  overflow: hidden;
+  background: var(--color-bg);
+  mask-image: linear-gradient(to bottom, black 76%, transparent);
+}
+.entry-aperture img { object-position: 65% 48%; }
+.entry-copy { position: relative; margin-top: -.6rem; padding-inline: 1.25rem; }
+@media (min-width: 48rem) {
+  .entry-stage { display: grid; align-items: center; min-height: 34rem; padding-block: 3rem; }
+  .entry-aperture {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 72%;
+    height: auto;
+    mask-image: linear-gradient(to right, transparent, black 48%);
+  }
+  .entry-aperture img { object-position: 62% 50%; }
+  .entry-copy { width: 53%; margin-top: 0; padding-right: 1.5rem; }
+}
 .practice-door { transition: border-color .25s, background-color .25s, transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
 @media (hover: hover) and (pointer: fine) {
   .practice-door:hover { transform: translateY(-4px); box-shadow: 0 20px 50px #0003, inset 0 1px #e8d5ad22; }
@@ -165,7 +187,6 @@ button { cursor: pointer; }
 }
 @media (max-width: 640px) {
   .observatory-hero { min-height: auto; }
-  .aperture-scene { height: 10rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   a, button, .practice-door { transition: none; }
