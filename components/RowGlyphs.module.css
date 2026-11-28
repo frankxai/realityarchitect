@@ -1,0 +1,14 @@
+.glyph {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--color-accent);
+}
+
+.rail {
+  display: block;
+  width: 60px;
+  height: 14px;
+  flex: none;
+  color: var(--color-dawn);
+}

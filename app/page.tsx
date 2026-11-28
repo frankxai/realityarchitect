@@ -7,6 +7,7 @@ import { EmailCapture } from '@/components/EmailCapture'
 import { ScrollStory } from '@/components/ScrollStory'
 import { site } from '@/lib/site'
 import { HomeAtmosphere } from '@/components/HomeAtmosphere'
+import { PathRail, ProofGlyph } from '@/components/RowGlyphs'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -41,10 +42,10 @@ const DOORS = [
   { verb: 'Learn', title: 'The Library', body: 'The manifestation canon, with each idea sorted into what to keep, the mechanism it rides on, and its limits.', href: '/library', cta: 'Read the Library' },
 ]
 
-const PROOF = [
-  ['Local-first', 'Your words stay in this browser. No account, nothing sent.'],
-  ['Markdown export', 'reality.md, soul.md, and an Obsidian-ready folder you own.'],
-  ['Open standard', 'MIT licensed, and readable by the agents you already use.'],
+const PROOF: Array<{ label: string; value: string; glyph: 'local' | 'export' | 'open' }> = [
+  { label: 'Local-first', value: 'Your words stay in this browser. No account, nothing sent.', glyph: 'local' },
+  { label: 'Markdown export', value: 'reality.md, soul.md, and an Obsidian-ready folder you own.', glyph: 'export' },
+  { label: 'Open standard', value: 'MIT licensed, and readable by the agents you already use.', glyph: 'open' },
 ]
 
 // The hero keeps one short sentence so the export proof reaches the first phone screen; the full description stays in metadata.
@@ -78,9 +79,12 @@ export default function Home() {
           </div>
 
           <dl className="divide-y divide-border border-y border-border max-lg:order-2 lg:col-start-1 lg:row-start-2 lg:self-start">
-            {PROOF.map(([label, value]) => (
-              <div key={label} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr]">
-                <dt className="font-mono text-xs tracking-[0.04em] text-accent">{label}</dt>
+            {PROOF.map(({ label, value, glyph }) => (
+              <div key={label} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-3">
+                <dt className="flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-accent">
+                  <ProofGlyph kind={glyph} />
+                  {label}
+                </dt>
                 <dd className="text-sm text-muted">{value}</dd>
               </div>
             ))}
@@ -148,14 +152,17 @@ export default function Home() {
           </div>
           <div className="divide-y divide-border border-y border-border">
             {[
-              ['Free now', 'Assessment, architecture brief, method, standard, and starter templates.'],
-              ['Digital product', 'Planned assessment pack; no checkout until the files, license, support, price, and refund terms are complete.'],
-              ['Guided service', 'A scoped architecture review with availability and deliverables confirmed before payment.'],
-            ].map(([label, description], index) => (
-              <div key={label} className="grid gap-3 py-6 sm:grid-cols-[3rem_10rem_1fr]">
+              { label: 'Free now', description: 'Assessment, architecture brief, method, standard, and starter templates.', live: true },
+              { label: 'Digital product', description: 'Planned assessment pack; no checkout until the files, license, support, price, and refund terms are complete.', live: false },
+              { label: 'Guided service', description: 'A scoped architecture review with availability and deliverables confirmed before payment.', live: false },
+            ].map(({ label, description, live }, index) => (
+              <div key={label} className="grid gap-3 py-6 sm:grid-cols-[3rem_10rem_1fr_4.5rem] sm:items-center">
                 <span className="font-mono text-xs text-accent">0{index + 1}</span>
                 <h3 className="font-semibold text-ink">{label}</h3>
                 <p className="text-sm leading-relaxed text-muted">{description}</p>
+                <span className="sm:justify-self-end sm:pr-1.5">
+                  <PathRail step={(index + 1) as 1 | 2 | 3} live={live} />
+                </span>
               </div>
             ))}
           </div>
