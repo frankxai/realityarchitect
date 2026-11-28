@@ -160,12 +160,12 @@ button { cursor: pointer; }
 .entry-stage { position: relative; isolation: isolate; margin-inline: -1.25rem; }
 .entry-aperture {
   position: relative;
-  height: clamp(11rem, 49vw, 19rem);
+  height: clamp(11rem, 52vw, 19rem);
   overflow: hidden;
   background: var(--color-bg);
   mask-image: linear-gradient(to bottom, black 76%, transparent);
 }
-.entry-aperture img { object-position: 65% 48%; }
+.entry-aperture img { object-position: 65% top; }
 .entry-copy { position: relative; margin-top: -.6rem; padding-inline: 1.25rem; }
 @media (min-width: 48rem) {
   .entry-stage { display: grid; align-items: center; min-height: 34rem; padding-block: 3rem; }
