@@ -28,10 +28,19 @@ export function ProofGlyph({ kind }: { kind: "local" | "export" | "open" }) {
       ) : null}
       {kind === "open" ? (
         <>
-          {/* a licence plate held open: MIT, readable, no lock */}
-          <rect x="2.5" y="5" width="15" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M6.5 8.5v3M6.5 8.5h2a1.5 1.5 0 0 1 0 3h-2" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-          <path d="M12 8.5h3M13.5 8.5v3" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          {/* the licence itself, named: MIT in an open frame */}
+          <rect x="1.5" y="4.5" width="17" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
+          <text
+            x="10"
+            y="12.4"
+            textAnchor="middle"
+            fill="currentColor"
+            fontSize="5.4"
+            fontFamily="ui-monospace, Consolas, monospace"
+            letterSpacing="0.4"
+          >
+            MIT
+          </text>
         </>
       ) : null}
     </svg>
@@ -39,31 +48,41 @@ export function ProofGlyph({ kind }: { kind: "local" | "export" | "open" }) {
 }
 
 /**
- * Where a rung of the product path sits, and whether it is live.
- * step 1..3 is the rung; `live` is true only when the rung can be bought now.
- * A planned rung draws a hollow node with a dashed ring, never a filled one.
+ * Where a rung of the product path sits, and whether it can be taken today.
+ *
+ * A rung is filled only when that rung is live. A planned row draws a hollow node
+ * with a dashed ring and fills nothing earlier: the copy calls those rungs
+ * planned, and an availability rail must not imply a rung was reached.
  */
 export function PathRail({ step, live }: { step: 1 | 2 | 3; live: boolean }) {
   return (
     <svg className={styles.rail} viewBox="0 0 56 14" fill="none" aria-hidden="true" focusable="false">
       <path d="M4 7h48" stroke="currentColor" strokeWidth="1" strokeOpacity="0.35" />
       {[1, 2, 3].map((n) => {
-        const cx = 4 + (n - 1) * 24;
-        const reached = n <= step;
         const current = n === step;
+        const filled = live && n <= step;
         return (
           <g key={n}>
             {current && !live ? (
-              <circle cx={cx} cy="7" r="5" stroke="currentColor" strokeWidth="1" strokeDasharray="1.5 2" strokeOpacity="0.8" fill="none" />
+              <circle
+                cx={4 + (n - 1) * 24}
+                cy="7"
+                r="5"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeDasharray="1.5 2"
+                strokeOpacity="0.8"
+                fill="none"
+              />
             ) : null}
             <circle
-              cx={cx}
+              cx={4 + (n - 1) * 24}
               cy="7"
               r={current ? 3 : 2}
-              fill={reached && (live || !current) ? "currentColor" : "none"}
+              fill={filled ? "currentColor" : "none"}
               stroke="currentColor"
               strokeWidth="1"
-              strokeOpacity={reached ? 1 : 0.4}
+              strokeOpacity={n <= step ? 1 : 0.4}
             />
           </g>
         );

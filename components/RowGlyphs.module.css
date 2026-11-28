@@ -6,15 +6,9 @@
 }
 
 .rail {
+  display: block;
   width: 56px;
   height: 14px;
   flex: none;
   color: var(--color-dawn);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .glyph,
-  .rail {
-    transition: none;
-  }
 }

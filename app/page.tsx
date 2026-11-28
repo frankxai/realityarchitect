@@ -80,9 +80,11 @@ export default function Home() {
 
           <dl className="divide-y divide-border border-y border-border max-lg:order-2 lg:col-start-1 lg:row-start-2 lg:self-start">
             {PROOF.map(({ label, value, glyph }) => (
-              <div key={label} className="grid gap-1 py-3 sm:grid-cols-[1.25rem_9rem_1fr] sm:items-baseline sm:gap-3">
-                <ProofGlyph kind={glyph} />
-                <dt className="font-mono text-xs tracking-[0.04em] text-accent">{label}</dt>
+              <div key={label} className="grid gap-1 py-3 sm:grid-cols-[9rem_1fr] sm:items-baseline sm:gap-3">
+                <dt className="flex items-center gap-2 font-mono text-xs tracking-[0.04em] text-accent">
+                  <ProofGlyph kind={glyph} />
+                  {label}
+                </dt>
                 <dd className="text-sm text-muted">{value}</dd>
               </div>
             ))}
@@ -154,11 +156,11 @@ export default function Home() {
               { label: 'Digital product', description: 'Planned assessment pack; no checkout until the files, license, support, price, and refund terms are complete.', live: false },
               { label: 'Guided service', description: 'A scoped architecture review with availability and deliverables confirmed before payment.', live: false },
             ].map(({ label, description, live }, index) => (
-              <div key={label} className="grid gap-3 py-6 sm:grid-cols-[3rem_10rem_1fr_3.5rem] sm:items-center">
+              <div key={label} className="grid gap-3 py-6 sm:grid-cols-[3rem_10rem_1fr_4.5rem] sm:items-center">
                 <span className="font-mono text-xs text-accent">0{index + 1}</span>
                 <h3 className="font-semibold text-ink">{label}</h3>
                 <p className="text-sm leading-relaxed text-muted">{description}</p>
-                <span className="sm:justify-self-end">
+                <span className="sm:justify-self-end sm:pr-1.5">
                   <PathRail step={(index + 1) as 1 | 2 | 3} live={live} />
                 </span>
               </div>
