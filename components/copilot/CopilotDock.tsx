@@ -49,21 +49,9 @@ export function CopilotDock() {
   const replyRef = useRef<HTMLParagraphElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  useEffect(() => {
-    if (!open) return;
-    inputRef.current?.focus();
-  }, [open]);
-
-  useEffect(() => {
-    if (open && panelRef.current) {
-      panelRef.current.scrollTop = panelRef.current.scrollHeight;
-    }
-  }, [turns, open]);
-
-  // Panel opening: motion explains the state change, nothing else. Closing is an
-  // instant display:none by the dialog element itself, so both motion paths stay
-  // honest under prefers-reduced-motion (no tween, no flash: CSS holds the panel
-  // hidden until GSAP's first frame).
+  // Focus lands with the reveal, not before it: the panel is visibility:hidden
+  // until GSAP's first frame (or the reduced-motion branch makes it visible),
+  // and browsers refuse to focus a hidden input (codex review, gencreator #402).
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel || !open) return;
@@ -73,6 +61,7 @@ export function CopilotDock() {
       if (reducedMotion()) {
         panel.style.opacity = '1';
         panel.style.visibility = 'visible';
+        inputRef.current?.focus();
         return;
       }
       const { gsap } = await import('gsap');
@@ -80,7 +69,13 @@ export function CopilotDock() {
       tween = gsap.fromTo(
         panel,
         { y: RISE_PANEL_PX, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: STATE_DURATION_S, ease: STATE_EASE },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: STATE_DURATION_S,
+          ease: STATE_EASE,
+          onStart: () => inputRef.current?.focus(),
+        },
       );
     })();
     return () => {
@@ -88,6 +83,12 @@ export function CopilotDock() {
       tween?.kill();
     };
   }, [open]);
+
+  useEffect(() => {
+    if (open && panelRef.current) {
+      panelRef.current.scrollTop = panelRef.current.scrollHeight;
+    }
+  }, [turns, open]);
 
   // A reply arriving is a state change worth 6 pixels of motion, never more.
   useEffect(() => {
