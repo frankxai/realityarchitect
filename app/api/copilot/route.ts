@@ -170,6 +170,11 @@ export async function POST(request: Request): Promise<Response> {
   }
 
   if (wantsStream && upstream.ok && upstream.body) {
+    // Only a genuine SSE upstream enters the streaming path (codex round 3:
+    // check the content type, not just the status).
+    if (!(upstream.headers.get('content-type') ?? '').includes('text/event-stream')) {
+      return json({ schemaVersion: SCHEMA_VERSION, error: 'upstream_unparsable' }, 502);
+    }
     // Streamed replies type out live. Measured 2026-11-30: the REST call answers
     // text/event-stream with OpenAI-style choices[0].delta.content chunks. Only
     // the delta text is forwarded; reasoning deltas, ids and usage stay

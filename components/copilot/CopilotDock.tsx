@@ -26,6 +26,8 @@ const STARTERS: readonly string[] = [
 
 /** Mirrors the route's MAX_MESSAGES so the client never sends more than it accepts. */
 const MAX_OUTGOING_TURNS = 12;
+/** Under the route's 4000-char limit, so one long reply cannot poison the next request. */
+const MAX_OUTGOING_CHARS = 3900;
 
 const CLOSED_LABEL = 'Ask Reality Architect';
 const OPEN_LABEL = 'Close the copilot';
@@ -118,13 +120,17 @@ export function CopilotDock() {
     if (!content || busy) return;
     // Only real turns travel: the unconfigured placeholder is dropped, and the
     // window is bounded to what the route accepts, so an old conversation can
-    // never wedge the dock against the route's 400.
+    // never wedge the dock against the route's 400. Assistant content is also
+    // capped per turn: one long streamed reply must not poison the next request.
     const realTurns = turns.filter((t) => t.content.length > 0);
     const window =
       realTurns.length >= MAX_OUTGOING_TURNS
         ? realTurns.slice(realTurns.length - (MAX_OUTGOING_TURNS - 1))
         : realTurns;
-    const history: Turn[] = [...window, { role: 'user', content }];
+    const history: Turn[] = [...window, { role: 'user' as const, content }].map((t): Turn => ({
+      role: t.role,
+      content: t.content.slice(0, MAX_OUTGOING_CHARS),
+    }));
     // Display keeps the full local transcript; only the request window is bounded.
     const displayTurns: Turn[] = [...turns, { role: 'user', content }];
     setTurns(displayTurns);
@@ -146,11 +152,13 @@ export function CopilotDock() {
         setTurns([...displayTurns, { role: 'assistant', content: '' }]);
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
+        let received = 0;
         for (;;) {
           const { done, value } = await reader.read();
           if (done) break;
           const piece = decoder.decode(value, { stream: true });
           if (piece.length === 0) continue;
+          received += piece.length;
           setTurns((prev) => {
             const next = [...prev];
             const last = next[next.length - 1];
@@ -159,6 +167,12 @@ export function CopilotDock() {
             }
             return next;
           });
+        }
+        // A stream that yielded nothing is an unavailable copilot, not an empty
+        // bubble (codex round 3).
+        if (received === 0) {
+          setTurns(displayTurns);
+          setNotice('The copilot could not answer just now. Try again in a moment.');
         }
       } else {
         const body = (await response.json()) as { reply?: string; error?: string };

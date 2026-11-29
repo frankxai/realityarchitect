@@ -235,6 +235,26 @@ test('streaming: delta content is forwarded, reasoning and usage are not', async
   }
 });
 
+test('streaming: a non-SSE upstream is refused, not piped through the parser', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(JSON.stringify({ success: true, result: { choices: [{ message: { content: 'plain' } }] } }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  try {
+    await withEnv('synthetic-token', 'synthetic-account', async () => {
+      const response = await post({ messages: [{ role: 'user', content: 'hi' }], stream: true }, '198.51.100.10');
+      assert.equal(response.status, 502);
+      const body = await response.json();
+      assert.equal(body.error, 'upstream_unparsable');
+      assert.equal(body.schemaVersion, SCHEMA);
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('admission control: header rotation cannot bypass the global window (runs last: it exhausts the shared global bucket)', async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () =>
