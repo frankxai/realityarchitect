@@ -185,3 +185,52 @@ test('GET states post-only and never touches env', async () => {
   assert.equal(response.status, 405);
   assert.equal((await response.json()).error, 'post_only');
 });
+
+test('stream flag must be a boolean', async () => {
+  await withEnv('synthetic-token', 'synthetic-account', async () => {
+    const response = await post({ messages: [{ role: 'user', content: 'hi' }], stream: 'yes' }, '198.51.100.8');
+    assert.equal(response.status, 400);
+    const body = await response.json();
+    assert.equal(body.error, 'invalid_stream');
+    assert.equal(body.schemaVersion, SCHEMA);
+  });
+});
+
+test('streaming: delta content is forwarded, reasoning and usage are not', async () => {
+  const originalFetch = globalThis.fetch;
+  let sentStream = null;
+  // SSE shape measured live 2026-11-30 against the account.
+  const chunks = [
+    JSON.stringify({ choices: [{ delta: { role: 'assistant', content: '' } }], usage: { neurons: 0.1 } }),
+    JSON.stringify({ choices: [{ delta: { reasoning: 'hidden', reasoning_content: 'hidden', content: 'Live ' } }] }),
+    JSON.stringify({ choices: [{ delta: { content: 'typed ' } }] }),
+    JSON.stringify({ choices: [{ delta: { content: 'answer.' }, finish_reason: 'stop' }], usage: { neurons: 0.2 } }),
+  ];
+  globalThis.fetch = async (url, init) => {
+    sentStream = JSON.parse(init.body).stream;
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream({
+      start(controller) {
+        for (const c of chunks) controller.enqueue(encoder.encode('data: ' + c + '\n\n'));
+        controller.close();
+      },
+    });
+    return new Response(stream, { status: 200, headers: { 'content-type': 'text/event-stream' } });
+  };
+  try {
+    await withEnv('synthetic-token', 'synthetic-account', async () => {
+      const response = await post({ messages: [{ role: 'user', content: 'hi' }], stream: true }, '198.51.100.9');
+      assert.equal(response.status, 200);
+      assert.ok((response.headers.get('content-type') ?? '').startsWith('text/plain'));
+      assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+      assert.equal(response.headers.get('cache-control'), 'no-store, max-age=0');
+      assert.equal(sentStream, true);
+      const text = await response.text();
+      assert.equal(text, 'Live typed answer.');
+      assert.equal(text.includes('hidden'), false);
+      assert.equal(text.includes('neurons'), false);
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

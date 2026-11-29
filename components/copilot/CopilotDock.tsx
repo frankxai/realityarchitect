@@ -91,9 +91,11 @@ export function CopilotDock() {
   }, [turns, open]);
 
   // A reply arriving is a state change worth 6 pixels of motion, never more.
+  // Skipped while streaming: the typed-out deltas are the live feedback, and a
+  // per-chunk tween restart would flicker.
   useEffect(() => {
     const reply = replyRef.current;
-    if (!reply || reducedMotion()) return;
+    if (!reply || reducedMotion() || busy) return;
     let tween: { kill(): void } | null = null;
     let cancelled = false;
     (async () => {
@@ -109,7 +111,7 @@ export function CopilotDock() {
       cancelled = true;
       tween?.kill();
     };
-  }, [turns]);
+  }, [turns, busy]);
 
   async function ask(text: string) {
     const content = text.trim();
@@ -135,16 +137,39 @@ export function CopilotDock() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
           messages: history.map(({ role, content: c }) => ({ role, content: c })),
+          stream: true,
         }),
       });
-      const body = (await response.json()) as { reply?: string; error?: string };
-      if (response.ok && typeof body.reply === 'string') {
-        setTurns([...displayTurns, { role: 'assistant', content: body.reply }]);
-      } else if (body.error === 'copilot_unconfigured') {
-        setNotice('The copilot is not available on this site yet.');
+      const contentType = response.headers.get('content-type') ?? '';
+      if (response.ok && contentType.startsWith('text/plain') && response.body) {
+        // Streamed reply: each delta lands the moment the model writes it.
         setTurns([...displayTurns, { role: 'assistant', content: '' }]);
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const piece = decoder.decode(value, { stream: true });
+          if (piece.length === 0) continue;
+          setTurns((prev) => {
+            const next = [...prev];
+            const last = next[next.length - 1];
+            if (last && last.role === 'assistant') {
+              next[next.length - 1] = { ...last, content: last.content + piece };
+            }
+            return next;
+          });
+        }
       } else {
-        setNotice('The copilot could not answer just now. Try again in a moment.');
+        const body = (await response.json()) as { reply?: string; error?: string };
+        if (response.ok && typeof body.reply === 'string') {
+          setTurns([...displayTurns, { role: 'assistant', content: body.reply }]);
+        } else if (body.error === 'copilot_unconfigured') {
+          setNotice('The copilot is not available on this site yet.');
+          setTurns([...displayTurns, { role: 'assistant', content: '' }]);
+        } else {
+          setNotice('The copilot could not answer just now. Try again in a moment.');
+        }
       }
     } catch {
       setNotice('The copilot could not be reached. Check your connection and try again.');

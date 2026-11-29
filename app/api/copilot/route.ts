@@ -18,8 +18,9 @@
  * 503 copilot_unconfigured and never calls upstream. No secrets in code, logs
  * or error strings; only env names are named.
  *
- * Body: {"messages":[{"role":"user"|"assistant","content":string}]}
- * Response: {"schemaVersion":"realityarchitect.copilot.v1","reply":string}
+ * Body: {"messages":[{"role":"user"|"assistant","content":string}],"stream"?:true}
+ * Response: {"schemaVersion":"realityarchitect.copilot.v1","reply":string}, or
+ * text/plain delta text when "stream":true is asked for and the upstream streams.
  */
 
 export const dynamic = 'force-dynamic';
@@ -52,7 +53,7 @@ const SYSTEM_PROMPT = [
 
 type ChatMessage = { role: 'user' | 'assistant'; content: string };
 
-type CopilotBody = { messages?: unknown };
+type CopilotBody = { messages?: unknown; stream?: unknown };
 
 function parseMessages(body: CopilotBody): ChatMessage[] | null {
   if (!Array.isArray(body.messages) || body.messages.length === 0) return null;
@@ -126,6 +127,11 @@ export async function POST(request: Request): Promise<Response> {
     return json({ schemaVersion: SCHEMA_VERSION, error: 'invalid_messages' }, 400);
   }
 
+  const wantsStream = (body as CopilotBody).stream === true;
+  if ((body as CopilotBody).stream !== undefined && !wantsStream) {
+    return json({ schemaVersion: SCHEMA_VERSION, error: 'invalid_stream' }, 400);
+  }
+
   let upstream: Response;
   try {
     upstream = await fetch(
@@ -136,12 +142,52 @@ export async function POST(request: Request): Promise<Response> {
         body: JSON.stringify({
           messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
           max_tokens: MAX_OUTPUT_TOKENS,
+          ...(wantsStream ? { stream: true } : {}),
         }),
         signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
       },
     );
   } catch {
     return json({ schemaVersion: SCHEMA_VERSION, error: 'upstream_unreachable' }, 502);
+  }
+
+  if (wantsStream && upstream.ok && upstream.body) {
+    // Streamed replies type out live. Measured 2026-11-30: the REST call answers
+    // text/event-stream with OpenAI-style choices[0].delta.content chunks. Only
+    // the delta text is forwarded; reasoning deltas, ids and usage stay
+    // server-side. Nothing about the request or upstream is echoed.
+    const decoder = new TextDecoder();
+    let buffer = '';
+    const text = new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        buffer += decoder.decode(chunk, { stream: true });
+        let nl: number;
+        while ((nl = buffer.indexOf('\n')) >= 0) {
+          const line = buffer.slice(0, nl);
+          buffer = buffer.slice(nl + 1);
+          if (!line.startsWith('data:')) continue;
+          try {
+            const parsed = JSON.parse(line.slice(5).trim()) as {
+              choices?: Array<{ delta?: { content?: unknown } }>;
+            };
+            const piece = parsed.choices?.[0]?.delta?.content;
+            if (typeof piece === 'string' && piece.length > 0) {
+              controller.enqueue(new TextEncoder().encode(piece));
+            }
+          } catch {
+            // A malformed SSE line ends the stream; the client keeps what it got.
+          }
+        }
+      },
+    });
+    return new Response(upstream.body.pipeThrough(text), {
+      status: 200,
+      headers: {
+        'content-type': 'text/plain; charset=utf-8',
+        'cache-control': 'no-store, max-age=0',
+        'x-content-type-options': 'nosniff',
+      },
+    });
   }
 
   if (!upstream.ok) {
