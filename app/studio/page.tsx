@@ -6,7 +6,7 @@ import { studioDays } from '@/lib/programs/studio-days'
 import { ogImage } from '@/lib/site'
 
 const description =
-  'Your daily practice for architecting a life: Today, Atlas, Bridges, Witness, Map, Timeline and Soul. Stored on your device; exports to reality.md, soul.md and an Obsidian-ready folder.'
+  'Reflect with a weekly journaling prompt, plan a next act and keep a record in Reality Studio. Your entries stay on this device and export to Markdown.'
 
 export const metadata: Metadata = {
   title: 'Reality Studio',
@@ -32,7 +32,7 @@ export default function StudioPage() {
       </h1>
       <p className="mt-4 hidden max-w-2xl text-base leading-relaxed text-muted sm:block">
         The scene you are building toward, the skills, systems, reps and bold moves that reach it, and a clear record of
-        what happens. Your words stay in this browser until you export them.{' '}
+        what happens. Open Your data to draft a weekly reflection prompt. Your words stay in this browser until you export them.{' '}
         <Link href="/privacy" className="text-accent underline-offset-4 hover:underline">How your data is kept</Link> ·{' '}
         <Link href="/library" className="text-accent underline-offset-4 hover:underline">The Library</Link>{' '}·{' '}
         <Link href="/programs/imaginal-30" className="text-accent underline-offset-4 hover:underline">The 30-day program</Link>
@@ -42,7 +42,7 @@ export default function StudioPage() {
           Saved on this device only · guides and privacy
         </summary>
         <p className="pb-2 pt-1 leading-relaxed text-muted">
-          Your words stay in this browser until you export them.{' '}
+          Open Your data to draft a weekly reflection prompt. Your words stay in this browser until you export them.{' '}
           <Link href="/privacy" className="text-accent underline-offset-4 hover:underline">How your data is kept</Link> ·{' '}
           <Link href="/library" className="text-accent underline-offset-4 hover:underline">The Library</Link> ·{' '}
           <Link href="/programs/imaginal-30" className="text-accent underline-offset-4 hover:underline">The 30-day program</Link>

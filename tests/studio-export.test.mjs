@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   agentBrief, aimMd, atlasMd, bridgeSlugs, bundleFiles, dayLogMd, decisionMd, evidenceMd, ifThenSentence, imagePrompt,
-  realityMd, snapshotMd, soulMd, weeklyPrompt, witnessMd, ROOT,
+  realityMd, snapshotMd, soulMd, weeklyPrompt, weeklyPromptTemplate, witnessMd, ROOT,
 } from '../lib/studio/export.ts'
 import { sampleState } from '../lib/studio/sample.ts'
 import { emptyState } from '../lib/studio/state.ts'
@@ -159,4 +159,21 @@ test('prompts for the person’s own tools carry the boundaries', () => {
   assert.match(weekly, /one at a time/i)
   assert.match(weekly, /never claim/i)
   assert.match(agentBrief(sample.bridges[0], sample, TODAY), /smallest next act/i)
+})
+
+test('questions-only weekly prompt carries the charter without loading personal records', () => {
+  const prompt = weeklyPromptTemplate()
+  assert.match(prompt, /Agent Charter/)
+  assert.match(prompt, /ask me these one at a time/i)
+  assert.match(prompt, /how I could tell it is done/)
+  assert.doesNotMatch(prompt, /Mara|=== soul\.md ===|=== reality\.md ===|=== Witnessed/)
+})
+
+test('opt-in weekly review adds bounded Studio data after the same four questions', () => {
+  const full = weeklyPrompt(sample, TODAY)
+  assert.ok(full.startsWith(weeklyPromptTemplate()))
+  assert.match(full, /=== soul\.md ===/)
+  assert.match(full, /=== reality\.md ===/)
+  assert.match(full, /=== Witnessed 2026-09-28 to 2026-10-04 ===/)
+  assert.match(full, /Mara \(sample\)/)
 })
