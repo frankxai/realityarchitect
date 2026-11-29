@@ -234,3 +234,29 @@ test('streaming: delta content is forwarded, reasoning and usage are not', async
     globalThis.fetch = originalFetch;
   }
 });
+
+test('admission control: header rotation cannot bypass the global window (runs last: it exhausts the shared global bucket)', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(JSON.stringify({ success: true, result: { choices: [{ message: { content: 'ok' } }] } }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  try {
+    await withEnv('synthetic-token', 'synthetic-account', async () => {
+      const good = { messages: [{ role: 'user', content: 'hello' }] };
+      let refusedAt = -1;
+      for (let i = 0; i < 125; i++) {
+        const response = await post(good, `198.51.200.${i}`);
+        if (response.status === 429) {
+          refusedAt = i;
+          break;
+        }
+        assert.ok([200, 502, 503].includes(response.status), `request ${i} admitted`);
+      }
+      assert.ok(refusedAt > 0, 'the global window must trip inside 125 rotated-IP requests');
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
