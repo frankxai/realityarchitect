@@ -151,11 +151,21 @@ export async function POST(request: Request): Promise<Response> {
 
   let reply: string | null = null;
   try {
+    // Workers AI's OpenAI-shaped bindings answer with
+    // result.choices[0].message.content (verified live against the account's
+    // GLM-4.7-flash REST). result.response is kept as a fallback for bindings
+    // that answer in the older single-string shape.
     const parsed = (await upstream.json()) as {
       success?: boolean;
-      result?: { response?: unknown };
+      result?: {
+        choices?: Array<{ message?: { content?: unknown } }>;
+        response?: unknown;
+      };
     };
-    if (parsed?.success && typeof parsed.result?.response === 'string') {
+    const choiceContent = parsed?.result?.choices?.[0]?.message?.content;
+    if (typeof choiceContent === 'string' && choiceContent.length > 0) {
+      reply = choiceContent;
+    } else if (typeof parsed?.result?.response === 'string' && parsed.result.response.length > 0) {
       reply = parsed.result.response;
     }
   } catch {

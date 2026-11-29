@@ -1,4 +1,4 @@
-import test from 'node:test';
+﻿import test from 'node:test';
 import assert from 'node:assert/strict';
 
 const { POST, GET } = await import('../app/api/copilot/route.ts');
@@ -51,7 +51,7 @@ test('rejects malformed bodies with 400 and never calls upstream', async () => {
       { messages: [{ role: 'user', content: 'a'.repeat(4001) }] },
       { messages: [{ role: 'assistant', content: 'last turn must be the user' }] },
     ]) {
-      const response = await post(bad);
+      const response = await post(bad, '198.51.100.2');
       assert.equal(response.status, 400, JSON.stringify(bad));
       const body = await response.json();
       assert.equal(body.error, 'invalid_messages');
@@ -66,20 +66,26 @@ test('with env: a good request maps to the reply payload', async () => {
   globalThis.fetch = async (url, init) => {
     calledUrl = String(url);
     calledBody = JSON.parse(init.body);
-    return new Response(JSON.stringify({ success: true, result: { response: 'A useful, honest answer.' } }), {
-      status: 200,
-      headers: { 'content-type': 'application/json' },
-    });
+    return new Response(
+      JSON.stringify({
+        success: true,
+        result: { choices: [{ message: { role: 'assistant', content: 'A useful, honest answer.' }, finish_reason: 'stop' }] },
+      }),
+      { status: 200, headers: { 'content-type': 'application/json' } },
+    );
   };
   try {
     await withEnv('synthetic-token', 'synthetic-account', async () => {
-      const response = await post({
-        messages: [
-          { role: 'user', content: 'What is the Architect’s Loop?' },
-          { role: 'assistant', content: 'Earlier turn.' },
-          { role: 'user', content: 'And reality.md?' },
-        ],
-      });
+      const response = await post(
+        {
+          messages: [
+            { role: 'user', content: 'What is the Architectâ€™s Loop?' },
+            { role: 'assistant', content: 'Earlier turn.' },
+            { role: 'user', content: 'And reality.md?' },
+          ],
+        },
+        '198.51.100.11',
+      );
       assert.equal(response.status, 200);
       const body = await response.json();
       assert.equal(body.reply, 'A useful, honest answer.');
@@ -95,12 +101,32 @@ test('with env: a good request maps to the reply payload', async () => {
   }
 });
 
+test('the legacy result.response shape still parses as a fallback', async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(JSON.stringify({ success: true, result: { response: 'Fallback answer.' } }), {
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+    });
+  try {
+    await withEnv('synthetic-token', 'synthetic-account', async () => {
+      const response = await post({ messages: [{ role: 'user', content: 'hello' }] }, '198.51.100.12');
+      assert.equal(response.status, 200);
+      const body = await response.json();
+      assert.equal(body.reply, 'Fallback answer.');
+      assert.equal(body.schemaVersion, SCHEMA);
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('upstream failures are swallowed: 502 without echoing upstream bodies', async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => new Response('{"private upstream detail": true}', { status: 500 });
   try {
     await withEnv('synthetic-token', 'synthetic-account', async () => {
-      const response = await post({ messages: [{ role: 'user', content: 'hello' }] });
+      const response = await post({ messages: [{ role: 'user', content: 'hello' }] }, '198.51.100.6');
       assert.equal(response.status, 502);
       const body = await response.json();
       assert.equal(body.error, 'upstream_error');
@@ -126,18 +152,32 @@ test('rejects a JSON null root with 400, not a 500', async () => {
 });
 
 test('admission control: the eleventh request inside the window is refused', async () => {
-  await withEnv('synthetic-token', 'synthetic-account', async () => {
-    const good = { messages: [{ role: 'user', content: 'hello' }] };
-    const ip = '198.51.100.5';
-    // Ten requests pass (they 502 on the stubbed upstream, but they are admitted).
-    for (let i = 0; i < 10; i++) {
-      const response = await post(good, ip);
-      assert.ok([200, 502, 503].includes(response.status), `request ${i} admitted`);
-    }
-    const eleventh = await post(good, ip);
-    assert.equal(eleventh.status, 429);
-    assert.equal((await eleventh.json()).error, 'rate_limited');
-  });
+  // Stub the upstream for the whole body: ten admitted requests must never
+  // leave the process.
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(
+      JSON.stringify({
+        success: true,
+        result: { choices: [{ message: { role: 'assistant', content: 'ok' }, finish_reason: 'stop' }] },
+      }),
+      { status: 200, headers: { 'content-type': 'application/json' } },
+    );
+  try {
+    await withEnv('synthetic-token', 'synthetic-account', async () => {
+      const good = { messages: [{ role: 'user', content: 'hello' }] };
+      const ip = '198.51.100.5';
+      for (let i = 0; i < 10; i++) {
+        const response = await post(good, ip);
+        assert.equal(response.status, 200, `request ${i} admitted`);
+      }
+      const eleventh = await post(good, ip);
+      assert.equal(eleventh.status, 429);
+      assert.equal((await eleventh.json()).error, 'rate_limited');
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test('GET states post-only and never touches env', async () => {

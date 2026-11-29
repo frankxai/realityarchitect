@@ -140,10 +140,10 @@ export function CopilotDock() {
       if (response.ok && typeof body.reply === 'string') {
         setTurns([...displayTurns, { role: 'assistant', content: body.reply }]);
       } else if (body.error === 'copilot_unconfigured') {
-        setNotice('The copilot is not configured on this deployment yet. The route refuses to answer without its key.');
+        setNotice('The copilot is not available on this site yet.');
         setTurns([...displayTurns, { role: 'assistant', content: '' }]);
       } else {
-        setNotice('The copilot could not reach its model. Try again in a moment.');
+        setNotice('The copilot could not answer just now. Try again in a moment.');
       }
     } catch {
       setNotice('The copilot could not be reached. Check your connection and try again.');
