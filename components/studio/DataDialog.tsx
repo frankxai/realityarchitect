@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { layoutMap, toJsonCanvas } from '@/lib/studio/canvas'
-import { ROOT, bundleFiles, realityMd, soulMd, weeklyPrompt } from '@/lib/studio/export'
+import { ROOT, bundleFiles, realityMd, soulMd, weeklyPrompt, weeklyPromptTemplate } from '@/lib/studio/export'
 import { clearImages, getImage, imageExtension } from '@/lib/studio/images'
 import { parseImport } from '@/lib/studio/importer'
 import type { ProgramDay } from '@/lib/studio/program'
@@ -10,7 +10,7 @@ import { sampleState } from '@/lib/studio/sample'
 import { emptyState, isEmptyState } from '@/lib/studio/state'
 import type { StudioState } from '@/lib/studio/types'
 import { createZip } from '@/lib/studio/zip'
-import { ConfirmButton, button, copyText, downloadBlob, downloadText } from './ui'
+import { Area, ConfirmButton, button, copyText, downloadBlob, downloadText } from './ui'
 import type { StudioApi } from './useStudio'
 import type { Go } from './views'
 
@@ -22,6 +22,46 @@ const SAVE_TEXT = {
   error: 'The last change could not be saved on this device. Export a backup to keep it.',
   conflict: 'Another tab saved a different copy of your Studio. Choose which to keep in the notice above the views.',
 } as const
+
+function WeeklyReviewPrompt({ state, today }: Pick<StudioApi, 'state' | 'today'>) {
+  const [draft, setDraft] = useState<string | null>(null)
+  const [status, setStatus] = useState('')
+
+  function changeDraft(text: string) {
+    setDraft(text)
+    setStatus('')
+  }
+
+  async function copyDraft(text: string) {
+    setStatus(await copyText(text) ? 'Weekly review prompt copied.' : 'Clipboard unavailable. Select the prompt text to copy it.')
+  }
+
+  return (
+    <section className="mt-6" aria-labelledby="data-ai">
+      <h3 id="data-ai" className="text-sm font-semibold text-ink">Weekly review prompt</h3>
+      <p className="mt-1 text-xs leading-relaxed text-muted">
+        Start with four reflection questions. You can optionally add your soul.md, reality.md, aim pace, and the last seven days of Witness entries.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className={button.secondary} onClick={() => changeDraft(weeklyPromptTemplate())}>Draft with questions only</button>
+        <button type="button" className={button.ghost} onClick={() => changeDraft(weeklyPrompt(state, today))}>Include Studio data</button>
+      </div>
+      {draft !== null && (
+        <div className="mt-4">
+          <Area
+            label="Review prompt before copying"
+            hint="Remove private details before sharing. Editing here leaves your saved records intact."
+            rows={8}
+            value={draft}
+            onChange={changeDraft}
+          />
+          <button type="button" className={`${button.secondary} mt-2`} disabled={!draft.trim()} onClick={() => void copyDraft(draft)}>Copy weekly review prompt</button>
+          <p className="mt-2 text-xs leading-relaxed text-muted" role="status">{status}</p>
+        </div>
+      )}
+    </section>
+  )
+}
 
 export function DataDialog({ studio, open, onClose, go, programDays = [] }: { studio: StudioApi; open: boolean; onClose: () => void; go: Go; programDays?: ProgramDay[] }) {
   const { state, today, replace, update, announce, saveStatus, forget } = studio
@@ -129,11 +169,7 @@ export function DataDialog({ studio, open, onClose, go, programDays = [] }: { st
           </div>
         </section>
 
-        <section className="mt-6" aria-labelledby="data-ai">
-          <h3 id="data-ai" className="text-sm font-semibold text-ink">Use it with your own AI</h3>
-          <p className="mt-1 text-xs leading-relaxed text-muted">Copies a weekly-review prompt with your soul.md, reality.md, pace, and the last seven days, to paste into the assistant you already use. It carries the Agent Charter’s rules. Paste it only where you are comfortable sharing it.</p>
-          <button type="button" className={`${button.secondary} mt-3`} onClick={async () => announce((await copyText(weeklyPrompt(state, today))) ? 'Weekly review prompt copied.' : 'Copy was blocked by the browser.')}>Copy weekly review prompt</button>
-        </section>
+        {open && <WeeklyReviewPrompt key={studio.generation} state={state} today={today} />}
 
         <section className="mt-6" aria-labelledby="data-import">
           <h3 id="data-import" className="text-sm font-semibold text-ink">Import</h3>

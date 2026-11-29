@@ -33,3 +33,13 @@ Assessment completion, artifact generation, export/copy action, and qualified gu
 - The public method describes workflow architecture only; it does not interpret personality, mental or physical health, financial potential, or future outcomes.
 - Every public route owns its canonical and Open Graph URL.
 - Optional assessment context remains browser state and is exported only through an explicit download or copy action.
+
+
+## Weekly reflection prompt
+
+Studio → Your data → start with four questions or explicitly include Studio
+records. Review and edit the draft before copying it. The export remains in
+the dialog until copied, and a Studio reset clears the draft. The visible
+text describes both choices before any data is included.
+
+Built on SIP.

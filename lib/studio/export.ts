@@ -424,19 +424,23 @@ that act concrete (when, where, what counts as done).
 ${aimMd(bridge, state, today)}`
 }
 
-export function weeklyPrompt(state: StudioState, today: string): string {
-  const slugs = bridgeSlugs(state)
-  const since = addDays(today, -6)
-  const recent = newestFirst(state.witness.filter((entry) => entry.day >= since && entry.day <= today))
-  const pace = state.bridges.filter((bridge) => bridge.status === 'active').map((bridge) => `- ${bridge.title || 'Untitled aim'}: ${assessPace(bridge, state.witness, today).headline}`)
+export function weeklyPromptTemplate(): string {
   return `You are my Reality Architect. ${CHARTER_SHORT}
 
 Run my weekly review. Ask me these one at a time and wait for each answer:
 1. What is true now?
 2. What changed?
 3. What are you grateful for?
-4. One correction for next week.
-Then suggest the single smallest change to my most important aim, and nothing else.
+4. What is one correction for next week?
+Ask which aim matters most if it is unclear. Then suggest one small next act and how I could tell it is done.`
+}
+
+export function weeklyPrompt(state: StudioState, today: string): string {
+  const slugs = bridgeSlugs(state)
+  const since = addDays(today, -6)
+  const recent = newestFirst(state.witness.filter((entry) => entry.day >= since && entry.day <= today))
+  const pace = state.bridges.filter((bridge) => bridge.status === 'active').map((bridge) => `- ${bridge.title || 'Untitled aim'}: ${assessPace(bridge, state.witness, today).headline}`)
+  return `${weeklyPromptTemplate()}
 
 === soul.md ===
 ${soulMd(state, today)}

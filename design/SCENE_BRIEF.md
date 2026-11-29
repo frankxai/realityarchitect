@@ -25,3 +25,12 @@ Tier C code-native product UI. No generated hero image is needed.
 Assessment works without account creation, artifact downloads as Markdown, copy action reports state accessibly, private inputs are not sent, and desktop/mobile/reduced-motion views are inspected.
 
 The result receives focus without announcing the full Markdown body, the completed-loop state resolves to an evidence review, and download URL cleanup is deferred until the browser has started the file transfer.
+
+
+## Studio weekly review
+
+The existing data dialog adds a labeled editable prompt preview beneath two
+context choices. The questions-only option begins without saved records.
+Existing graphite surfaces and the blueprint focus treatment carry the
+interaction. There is no new media or motion. Verify copy, redaction, and
+reopening the dialog at phone, tablet and desktop widths.
