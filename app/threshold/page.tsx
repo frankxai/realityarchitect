@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ThresholdStudio } from '@/components/ThresholdStudio'
+import { ThresholdSprintPack } from '@/components/ThresholdSprintPack'
 import styles from './threshold.module.css'
 import './threshold-global.css'
 
@@ -65,6 +66,8 @@ export default function Threshold() {
           <article><h3>Open question · consciousness</h3><p>What consciousness ultimately is remains a philosophical and scientific question. Quantum physics does not establish the claim that a desired feeling causes an external event. Light and the sea in this artwork are expressive metaphors.</p></article>
         </div>
       </section>
+
+      <ThresholdSprintPack />
 
       <footer className={styles.closure}>
         <p>Built on SIP. The scene belongs to you.</p>
