@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { buildRealitySprintPack } from '@/lib/reality-sprint-pack'
 
@@ -25,6 +25,17 @@ export function ThresholdSprintPack() {
     'Share one complete draft excerpt with three peers before Friday.',
   )
   const [cadencePerWeek, setCadencePerWeek] = useState(4)
+
+  useEffect(() => {
+    const clearOnHide = () => {
+      setScene('')
+      setConstraint('')
+      setBoldMove('')
+      setCadencePerWeek(4)
+    }
+    window.addEventListener('pagehide', clearOnHide)
+    return () => window.removeEventListener('pagehide', clearOnHide)
+  }, [])
 
   const pack = useMemo(
     () => buildRealitySprintPack({ scene, constraint, boldMove, cadencePerWeek }),
@@ -55,12 +66,12 @@ export function ThresholdSprintPack() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
           gap: '2rem',
           marginTop: '1.75rem',
         }}
       >
-        <div style={{ display: 'grid', gap: '1rem' }}>
+        <div style={{ display: 'grid', gap: '1rem', minWidth: 0 }}>
           <label style={{ display: 'grid', gap: '0.35rem', fontSize: '0.9rem' }}>
             Desired scene
             <textarea
@@ -134,6 +145,7 @@ export function ThresholdSprintPack() {
         <div
           aria-live="polite"
           style={{
+            minWidth: 0,
             border: '1px solid rgba(255,255,255,0.16)',
             borderRadius: '0.75rem',
             padding: '1.25rem',
