@@ -58,6 +58,7 @@ body {
 /* Display face for headings — Space Grotesk, the architectural register. */
 h1, h2, h3 {
   font-family: var(--font-display);
+  text-wrap: balance;
 }
 
 /* Interaction polish — every interactive element transitions, none jumps. */
@@ -94,7 +95,7 @@ button { cursor: pointer; }
 
 @keyframes blueprint-resolve {
   from {
-    opacity: 0;
+    opacity: 0.88;
     transform: translateY(8px);
   }
   to {

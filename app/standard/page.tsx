@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { ogImage, site } from '@/lib/site'
 import { EmailCapture } from '@/components/EmailCapture'
+import { RealityContractDiagram } from '@/components/RealityContractDiagram'
 
 export const metadata: Metadata = {
   title: 'The reality.md Standard',
@@ -40,8 +40,8 @@ const VERBS = [
 export default function Standard() {
   return (
     <div className="py-14 overflow-x-hidden break-words">
-      <p className="font-mono text-sm font-semibold tracking-normal text-accent">An open standard · v0.2</p>
-      <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-ink sm:text-5xl">
+      <p className="font-mono text-xs font-semibold tracking-[0.04em] text-accent">An open standard · v0.2</p>
+      <h1 className="mt-3 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-ink sm:text-5xl">
         reality.md — a memory file for your <span className="text-accent">life</span>, not just your repo
       </h1>
       <p className="mt-5 max-w-2xl text-lg text-muted">
@@ -61,8 +61,8 @@ export default function Standard() {
         <div className="mt-4 text-muted">No SaaS. No account. No lock-in. A markdown file, readable by every harness that exists.</div>
       </div>
 
-      <div className="mt-6 aspect-video max-h-[320px] w-full overflow-hidden rounded-2xl border border-border glass relative flex items-center justify-center">
-        <Image src="/images/reality-spec.png" alt="reality.md Standard Specification Blueprint" fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover opacity-90" />
+      <div className="mt-8">
+        <RealityContractDiagram />
       </div>
 
       <h2 className="mt-16 text-2xl font-bold text-ink">Eight sections, eight levers</h2>

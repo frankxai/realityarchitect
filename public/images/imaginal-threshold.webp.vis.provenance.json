@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "ra-imaginal-threshold-v1",
+  "generator": "openart:nano-banana-2",
+  "role": "hero-backdrop",
+  "source": {
+    "tool": "openart-nano-banana-2",
+    "model": "nano-banana-2",
+    "prompt_sha256": "unrecorded-pre-sidecar-master"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Atmospheric threshold artwork used on /threshold. Expressive metaphor only; no baked-in text, logos, or live telemetry.",
+  "generated_on": "2026-10-04",
+  "exports": {
+    "webp": {
+      "path": "/images/imaginal-threshold.webp",
+      "mime_type": "image/webp",
+      "width": 1672,
+      "height": 941,
+      "bytes": 181754,
+      "sha256": "c5f449e373357904da6e40d1442c0930bea4ba3765613c9178302fb5900d632c"
+    }
+  }
+}

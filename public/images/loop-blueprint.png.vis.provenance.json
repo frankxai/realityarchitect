@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "ra-loop-blueprint-v1",
+  "generator": "legacy-brand-render",
+  "role": "proof-artifact",
+  "source": {
+    "tool": "image-generation",
+    "model": "legacy-pre-vis",
+    "prompt_sha256": "unrecorded-pre-sidecar-master"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "inspected-visual-qa",
+  "claim_boundary": "Abstract geometric blueprint schematic with zero baked-in text. Superseded on / by authored semantic SVG ArchitectLoopMap so node labels remain accessible code.",
+  "generated_on": "2026-09-20",
+  "exports": {
+    "jpeg": {
+      "path": "/images/loop-blueprint.png",
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 607513,
+      "sha256": "a7de9fa8c85aa01b8f2ebe26cebb26bf80421ad1e1a99fa9582f5af9e0085c6e"
+    }
+  }
+}

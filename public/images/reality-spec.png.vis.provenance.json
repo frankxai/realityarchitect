@@ -1,0 +1,25 @@
+{
+  "schema": "visual.asset.provenance.v1",
+  "asset_id": "ra-reality-spec-v1",
+  "generator": "legacy-brand-render",
+  "role": "proof-artifact",
+  "source": {
+    "tool": "image-generation",
+    "model": "legacy-pre-vis",
+    "prompt_sha256": "unrecorded-pre-sidecar-master"
+  },
+  "rights_status": "generated-owned",
+  "inspection_status": "rejected-baked-text",
+  "claim_boundary": "Deprecated raster schematic containing baked-in text labels (~/reality.md, ~/.reality/). Removed from /standard showcase and replaced by semantic HTML/SVG RealityContractDiagram.",
+  "generated_on": "2026-09-20",
+  "exports": {
+    "jpeg": {
+      "path": "/images/reality-spec.png",
+      "mime_type": "image/jpeg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 447405,
+      "sha256": "557a588711a27ff62db2dc0a4f689448787d79890f98523f2dbfbe6a5536b987"
+    }
+  }
+}

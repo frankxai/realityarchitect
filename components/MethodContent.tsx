@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArchitectLoopMap } from '@/components/ArchitectLoopMap'
 
 const MOVES = [
   {
@@ -71,6 +72,14 @@ export function MethodContent() {
         </div>
       </section>
 
+      <section aria-labelledby="method-map-title">
+        <p className="font-mono text-xs font-semibold tracking-[0.04em] text-accent">Interactive method map</p>
+        <h2 id="method-map-title" className="mt-3 text-3xl font-bold tracking-tight text-ink">Inspect each dependency before you build.</h2>
+        <div className="mt-6">
+          <ArchitectLoopMap variant="method" />
+        </div>
+      </section>
+
       <section aria-labelledby="method-path-title">
         <p className="font-mono text-xs font-semibold tracking-normal text-accent">Assessment → artifact</p>
         <h2 id="method-path-title" className="mt-3 text-3xl font-bold tracking-tight text-ink">The method ends in a buildable handoff.</h2>
@@ -90,7 +99,7 @@ export function MethodContent() {
         <h2 id="moves-title" className="mt-3 text-3xl font-bold tracking-tight text-ink">Build the first missing layer—not all five.</h2>
         <div className="mt-8 divide-y divide-border border-y border-border">
           {MOVES.map((move) => (
-            <article key={move.name} className="grid gap-5 py-8 lg:grid-cols-[5rem_12rem_1fr]">
+            <article key={move.name} id={`move-${move.number}`} className="grid gap-5 py-8 scroll-mt-24 lg:grid-cols-[5rem_12rem_1fr]">
               <span className="font-mono text-sm font-bold text-accent">{move.number}</span>
               <div>
                 <h3 className="text-xl font-bold text-ink">{move.name}</h3>

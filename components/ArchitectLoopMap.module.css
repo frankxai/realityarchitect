@@ -1,0 +1,37 @@
+.trace {
+  stroke-dasharray: 760;
+  stroke-dashoffset: 0;
+}
+
+.feedbackArc {
+  stroke-dasharray: 820;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace {
+    animation: trace-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .feedbackArc {
+    animation: arc-draw 1100ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+}
+
+@keyframes trace-draw {
+  from {
+    stroke-dashoffset: 760;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes arc-draw {
+  from {
+    stroke-dashoffset: 820;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
