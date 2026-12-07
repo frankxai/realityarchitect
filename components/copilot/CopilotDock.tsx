@@ -76,7 +76,9 @@ export function CopilotDock() {
           autoAlpha: 1,
           duration: STATE_DURATION_S,
           ease: STATE_EASE,
-          onStart: () => inputRef.current?.focus(),
+          // The panel is still visibility:hidden during onStart, so a focus attempt there is
+          // dropped; focus once GSAP has applied the visible end state.
+          onComplete: () => inputRef.current?.focus(),
         },
       );
     })();
