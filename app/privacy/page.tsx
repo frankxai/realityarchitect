@@ -136,6 +136,12 @@ export default function Privacy() {
         </p>
       </div>
 
+      <section className="mt-12 rounded-2xl border border-border glass p-7">
+        <h2 className="text-xl font-bold text-ink">Operator and privacy rights</h2>
+        <p className="mt-3 text-sm text-muted">Frank Riemer, proprietor of Starlight Intelligence, a Dutch eenmanszaak in Amsterdam, operates this site and is responsible for the personal data this notice covers. <a href="https://www.frankx.ai/legal/imprint">Business registration and contact details</a>.</p>
+        <p className="mt-3 text-sm text-muted">For a privacy request, <a href="mailto:frank@frankx.ai?subject=Reality%20Architect%20privacy%20request">email Frank Riemer</a>. You can request access, correction, erasure, restriction or portability where applicable, object to processing or withdraw consent. You may lodge a complaint with the <a href="https://www.autoriteitpersoonsgegevens.nl/">Dutch Data Protection Authority</a>.</p>
+      </section>
+
       <div className="mt-12 rounded-2xl border border-accent/30 blueprint glass p-7">
         <h2 className="text-xl font-bold text-ink">Inspect the workflow yourself</h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
