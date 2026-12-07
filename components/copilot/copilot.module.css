@@ -1,0 +1,181 @@
+/* Copilot dock — one material: the site's glass surface over the ink field.
+   Every colour and face comes from the @theme tokens in app/globals.css. */
+
+.dock {
+  /* The wrapper only exists so global `body > *` rules meet one inert element;
+     it renders nothing, lays out nothing. */
+  display: contents;
+}
+
+.srStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.launcher {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 1.25rem);
+  z-index: 60;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklab, var(--color-accent) 45%, var(--color-border));
+  background: color-mix(in oklab, var(--color-surface) 88%, transparent);
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.panel {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 5rem);
+  z-index: 60;
+  width: min(22.5rem, calc(100vw - 2.5rem));
+  max-height: min(28rem, calc(100dvh - 8rem));
+  /* Native <dialog> defaults to auto-centered margins; the dock pins it instead. */
+  margin: 0;
+  /* Native dialogs keep a UA inset-inline-start: 0, which would pin the panel
+     to the left edge; `right` does the positioning. */
+  left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-border) 76%, white 8%);
+  border-radius: 12px;
+  background: color-mix(in oklab, var(--color-surface) 94%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  overflow-y: auto;
+  /* GSAP owns the reveal (autoAlpha, 0.24s, power2.out). CSS holds the panel
+     hidden for the first frame so the dynamic gsap import never flashes;
+     reduced motion skips the tween and sets the end state directly. */
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* A class-level display would beat the UA's closed-state display:none, leaving
+   the panel interactive after close; restate the closed state explicitly. */
+.panel:not([open]) {
+  display: none;
+}
+
+.introTitle {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+}
+
+.starters {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.starter {
+  text-align: left;
+  padding: 0.5rem 0.625rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.userTurn,
+.assistantTurn {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.userTurn {
+  color: var(--color-dawn);
+}
+
+.assistantTurn {
+  color: var(--color-ink);
+}
+
+.notice {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.625rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in oklab, var(--color-bg) 70%, transparent);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.input::placeholder {
+  color: var(--color-muted);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.send {
+  padding: 0.5rem 0.875rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Hover affordances only where a fine pointer exists (predicate 8). Nothing
+   outside this query styles a hover state. */
+@media (hover: hover) and (pointer: fine) {
+  .launcher:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent-hover);
+  }
+  .starter:hover {
+    color: var(--color-ink);
+    border-color: color-mix(in oklab, var(--color-border) 60%, white 12%);
+  }
+  .send:hover:not(:disabled) {
+    color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+}
