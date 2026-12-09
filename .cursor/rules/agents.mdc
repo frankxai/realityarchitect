@@ -1,0 +1,13 @@
+---
+description: Read the repo contract before any change
+alwaysApply: true
+---
+
+Read `AGENTS.md` first. It is the contract for this repo. Claude-specific depth lives in `CLAUDE.md`.
+This rule adds nothing normative. It only makes Cursor load that contract at
+session start, the same way `GEMINI.md` does for Gemini.
+
+- Work on `agent/<harness>/<scope>` and open a draft PR. Never push to `main`.
+- Run this repo's own checks, as listed in `AGENTS.md`, before you push.
+- Repo-local skills live in `skills/`. Load one when its description matches the task.
+- On any conflict, `AGENTS.md` wins over this file.
