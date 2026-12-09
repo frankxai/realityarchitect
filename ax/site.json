@@ -1,0 +1,77 @@
+{
+  "id": "realityarchitect",
+  "canonical": "https://www.realityarchitect.ai",
+  "name": "Reality Architect",
+  "brand": "RealityArchitect",
+  "category": "practice and method",
+  "status": "waitlist",
+  "oneLiner": "An open practice for architecting a life: author the scene you are building toward, bridge to it, and keep an honest record of what happens.",
+  "audience": "people moving from using tools to building the system their life runs on",
+  "entity": {
+    "legalName": "Starlight Intelligence Systems",
+    "founder": "Frank Riemer",
+    "location": "Amsterdam, NL",
+    "email": "frank@frankx.ai",
+    "sameAs": [
+      "https://github.com/frankxai",
+      "https://www.linkedin.com/in/frankxai"
+    ]
+  },
+  "pricing": {
+    "model": "quote",
+    "note": "The public method is open. No price is published for the paid Vault; it is gated by application."
+  },
+  "answer": {
+    "what": "Reality Architect is an open practice, not a course. You author the scene you are building toward, bridge to it with skills, systems, reps and bold moves, and keep an honest record of what actually happened. It is local-first and exported as Markdown you own.",
+    "who": "People who already use AI tools and want to move from tool use to a system their life runs on.",
+    "notFor": "Anyone wanting a promised outcome, a coaching certification, or cloud-hosted tracking.",
+    "start": [
+      "Read the open method on the public site.",
+      "Author one scene and one bridge in a local Markdown file.",
+      "Apply for the paid Vault when the public method runs out."
+    ],
+    "limits": [
+      "Local-first: nothing is stored on a server.",
+      "The Vault is gated by application and its price is not published."
+    ],
+    "setupTime": "One scene authored in a sitting.",
+    "requirements": [
+      "A browser or a Markdown editor"
+    ]
+  },
+  "surfaces": {},
+  "agent": {
+    "mcp": "https://www.realityarchitect.ai/api/mcp",
+    "auth": "none",
+    "actions": [
+      "library_search — Reality Theory and the honest canon, with what each work claims",
+      "program_day — One day of The Imaginal Act, the free 30-day program",
+      "loop_prompts — The practice loops (morning, evening, weekly, monthly, decisions, pace)",
+      "skill_check — The marketplace bar every Reality Architect skill must meet"
+    ]
+  },
+  "links": [
+    {
+      "href": "/",
+      "title": "The practice",
+      "description": "The open method: scene, bridge, record.",
+      "group": "Start"
+    },
+    {
+      "href": "/method",
+      "title": "Method",
+      "description": "How the practice is structured.",
+      "group": "Read"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does Reality Architect cost?",
+      "a": "The public method is open at no cost. The paid Vault is gated by application and no price is published for it."
+    },
+    {
+      "q": "Where is my record stored?",
+      "a": "Locally. The practice is local-first and exported as Markdown you own."
+    }
+  ]
+}

@@ -8,6 +8,21 @@ import { ScrollStory } from '@/components/ScrollStory'
 import { site } from '@/lib/site'
 import { HomeAtmosphere } from '@/components/HomeAtmosphere'
 import { PathRail, ProofGlyph } from '@/components/RowGlyphs'
+import { AxAnswerBlock } from '@/components/ax/AxAnswerBlock'
+
+/** Agent-readable facts (AX-R1/AX-R2). Styling lives here so ax/answer.html stays plain HTML. */
+const ANSWER_STYLE = [
+  'text-sm leading-relaxed text-muted',
+  '[&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink',
+  '[&_h3]:mt-6 [&_h3]:font-mono [&_h3]:text-[0.7rem] [&_h3]:uppercase [&_h3]:tracking-[0.04em] [&_h3]:text-accent',
+  '[&_p]:mt-3 [&_p]:max-w-2xl [&_strong]:font-semibold [&_strong]:text-ink',
+  '[&_ul]:mt-2 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5',
+  '[&_ol]:mt-2 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5',
+  '[&_table]:mt-5 [&_table]:w-full [&_table]:max-w-2xl [&_table]:border-collapse [&_table]:text-left',
+  '[&_caption]:pb-2 [&_caption]:text-left [&_caption]:font-mono [&_caption]:text-[0.7rem] [&_caption]:uppercase [&_caption]:tracking-[0.04em] [&_caption]:text-muted',
+  '[&_thead]:border-b [&_thead]:border-border [&_th]:py-2 [&_th]:pr-4 [&_th]:font-mono [&_th]:text-[0.7rem] [&_th]:font-medium [&_th]:uppercase [&_th]:tracking-[0.04em] [&_th]:text-ink',
+  '[&_tbody_tr]:border-b [&_tbody_tr]:border-border [&_td]:py-3 [&_td]:pr-4 [&_td]:align-top',
+].join(' ')
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -115,6 +130,10 @@ export default function Home() {
             <p className="mt-4 text-sm leading-relaxed text-muted">The full export adds soul.md, your Atlas of twelve life domains, every bridge, the witness ledger, approved snapshots, decisions, and a Reality Map that opens in Obsidian.</p>
           </div>
         </div>
+      </section>
+
+      <section className="border-b border-border py-10 sm:py-12" aria-label="The facts, for a person or an agent">
+        <AxAnswerBlock className={ANSWER_STYLE} />
       </section>
 
       <ScrollStory />
