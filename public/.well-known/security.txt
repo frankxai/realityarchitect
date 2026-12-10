@@ -1,0 +1,5 @@
+# Security policy for RealityArchitect. RFC 9116.
+Contact: https://www.realityarchitect.ai/
+Expires: 2027-12-09T20:27:54Z
+Canonical: https://www.realityarchitect.ai/.well-known/security.txt
+Preferred-Languages: en

@@ -63,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${inter.variable} ${grotesk.variable} ${mono.variable}`}>
       <body>
+        <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="RealityArchitect llms.txt" />
         <a href="#content" className="skip-link">Skip to content</a>
         <Nav />
         <main id="content" className="mx-auto max-w-5xl px-5">{children}</main>
