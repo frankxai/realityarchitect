@@ -1,0 +1,10 @@
+{
+  "id": "realityarchitect",
+  "domain": "realityarchitect.ai",
+  "origin": "https://www.realityarchitect.ai",
+  "name": "RealityArchitect",
+  "description": "A creator method for building real systems with AI, with a public library and a private paid vault.",
+  "language": "en",
+  "docs": "/library",
+  "owner": { "name": "Frank Riemer", "contact": "https://www.realityarchitect.ai/", "securityContact": "https://www.realityarchitect.ai/" }
+}

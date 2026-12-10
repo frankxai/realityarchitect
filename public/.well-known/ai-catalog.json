@@ -1,0 +1,30 @@
+{
+  "name": "RealityArchitect",
+  "url": "https://www.realityarchitect.ai",
+  "description": "A creator method for building real systems with AI, with a public library and a private paid vault.",
+  "language": "en",
+  "updated": "2026-12-09",
+  "publisher": {
+    "name": "Frank Riemer",
+    "url": "https://starlightintelligence.org"
+  },
+  "resources": [
+    {
+      "type": "llms-txt",
+      "url": "https://www.realityarchitect.ai/llms.txt",
+      "title": "RealityArchitect llms.txt",
+      "description": "Curated index of pages agents should read."
+    },
+    {
+      "type": "sitemap",
+      "url": "https://www.realityarchitect.ai/sitemap.xml",
+      "title": "Sitemap"
+    },
+    {
+      "type": "docs",
+      "url": "https://www.realityarchitect.ai/library",
+      "title": "RealityArchitect docs",
+      "description": "First-party pages that answer agent questions."
+    }
+  ]
+}
