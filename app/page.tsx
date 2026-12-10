@@ -133,7 +133,7 @@ export default function Home() {
       </section>
 
       <section className="border-b border-border py-10 sm:py-12" aria-label="The facts, for a person or an agent">
-        <AxAnswerBlock className={ANSWER_STYLE} />
+        <AxAnswerBlock className={ANSWER_STYLE} jsonLd={false} />
       </section>
 
       <ScrollStory />
