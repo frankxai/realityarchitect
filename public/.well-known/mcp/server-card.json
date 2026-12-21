@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "2025-06-18",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "realityarchitect",
+    "title": "Reality Architect",
+    "version": "1.0.0",
+    "description": "An open practice for architecting a life: author the scene you are building toward, bridge to it, and keep an honest record of what happens."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://www.realityarchitect.ai/api/mcp"
+  },
+  "authentication": {
+    "type": "none"
+  },
+  "tools": [
+    {
+      "name": "library_search",
+      "description": "Reality Theory and the honest canon, with what each work claims",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "program_day",
+      "description": "One day of The Imaginal Act, the free 30-day program",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "loop_prompts",
+      "description": "The practice loops (morning, evening, weekly, monthly, decisions, pace)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    {
+      "name": "skill_check",
+      "description": "The marketplace bar every Reality Architect skill must meet",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    }
+  ],
+  "documentation": "https://www.realityarchitect.ai/llms.txt"
+}

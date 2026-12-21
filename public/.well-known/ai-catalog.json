@@ -1,0 +1,49 @@
+{
+  "schema": "https://agentready.org/spec/ai-catalog/v1",
+  "name": "Reality Architect",
+  "canonical": "https://www.realityarchitect.ai",
+  "description": "An open practice for architecting a life: author the scene you are building toward, bridge to it, and keep an honest record of what happens.",
+  "owner": "Starlight Intelligence Systems",
+  "resources": [
+    {
+      "type": "text/html",
+      "rel": "homepage",
+      "href": "https://www.realityarchitect.ai/",
+      "title": "Reality Architect",
+      "description": "An open practice for architecting a life: author the scene you are building toward, bridge to it, and keep an honest record of what happens."
+    },
+    {
+      "type": "text/plain",
+      "rel": "llms-txt",
+      "href": "https://www.realityarchitect.ai/llms.txt",
+      "title": "Reality Architect llms.txt",
+      "description": "Curated index of the pages an agent should read."
+    },
+    {
+      "type": "application/json",
+      "rel": "structured-data",
+      "href": "https://www.realityarchitect.ai/",
+      "title": "schema.org JSON-LD",
+      "description": "Organization, WebSite, Product/Offer and FAQ nodes embedded in the homepage."
+    },
+    {
+      "type": "application/mcp+json",
+      "rel": "mcp",
+      "href": "https://www.realityarchitect.ai/api/mcp",
+      "title": "MCP endpoint",
+      "description": "Auth: none"
+    },
+    {
+      "type": "application/xml",
+      "rel": "sitemap",
+      "href": "https://www.realityarchitect.ai/sitemap.xml",
+      "title": "Sitemap",
+      "description": "Every published page."
+    }
+  ],
+  "policies": {
+    "robots": "https://www.realityarchitect.ai/robots.txt",
+    "training": "allow",
+    "contact": "frank@frankx.ai"
+  }
+}

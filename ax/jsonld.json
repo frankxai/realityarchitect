@@ -1,0 +1,73 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.realityarchitect.ai/#organization",
+      "name": "Starlight Intelligence Systems",
+      "alternateName": "Reality Architect",
+      "url": "https://www.realityarchitect.ai",
+      "description": "An open practice for architecting a life: author the scene you are building toward, bridge to it, and keep an honest record of what happens.",
+      "founder": {
+        "@type": "Person",
+        "name": "Frank Riemer"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Amsterdam, NL"
+      },
+      "email": "frank@frankx.ai",
+      "sameAs": [
+        "https://github.com/frankxai",
+        "https://www.linkedin.com/in/frankxai"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.realityarchitect.ai/#website",
+      "url": "https://www.realityarchitect.ai",
+      "name": "Reality Architect",
+      "description": "An open practice for architecting a life: author the scene you are building toward, bridge to it, and keep an honest record of what happens.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://www.realityarchitect.ai/#organization"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://www.realityarchitect.ai/#product",
+      "name": "Reality Architect",
+      "description": "Reality Architect is an open practice, not a course. You author the scene you are building toward, bridge to it with skills, systems, reps and bold moves, and keep an honest record of what actually happened. It is local-first and exported as Markdown you own.",
+      "applicationCategory": "practice and method",
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "People who already use AI tools and want to move from tool use to a system their life runs on."
+      },
+      "brand": {
+        "@id": "https://www.realityarchitect.ai/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.realityarchitect.ai/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does Reality Architect cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The public method is open at no cost. The paid Vault is gated by application and no price is published for it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is my record stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Locally. The practice is local-first and exported as Markdown you own."
+          }
+        }
+      ]
+    }
+  ]
+}

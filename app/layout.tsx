@@ -62,6 +62,10 @@ const structuredData = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${grotesk.variable} ${mono.variable}`}>
+      <head>
+        <link rel="alternate" type="text/plain" href="https://www.realityarchitect.ai/llms.txt" title="llms.txt" />
+        <link rel="ai-catalog" href="https://www.realityarchitect.ai/.well-known/ai-catalog.json" />
+      </head>
       <body>
         <a href="#content" className="skip-link">Skip to content</a>
         <Nav />
