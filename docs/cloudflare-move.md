@@ -17,7 +17,7 @@ Shape A, static files plus a small Worker. Every page is already rendered at bui
 |---|---|
 | `scripts/build-cloudflare.mjs` | Exports the pages to `out/`, with `app/api` set aside for the export only. Collects the files the MCP endpoint reads. Resizes the pictures. |
 | `cloudflare/worker.ts` | Answers the two API routes with their own code, and trailing slashes with a 308 that keeps a sign-up's body. |
-| `cloudflare/image-loader.ts` | Points at the resized pictures: WebP, quality 75, as `next/image` makes them. No paid image service. |
+| `cloudflare/image-loader.ts` | Points at the resized pictures: WebP, quality 75, as `next/image` makes them. No paid image service. The address carries a fingerprint of the picture. |
 | `cloudflare/files.ts` | Gives the MCP endpoint its files; Workers has no project folder. |
 | `cloudflare/_headers`, `cloudflare/_redirects` | The headers and the redirect from `next.config.mjs`. `tests/cloudflare.test.mjs` fails if they drift. |
 
@@ -71,3 +71,10 @@ Opening the Complete Edition later works as today: its price and checkout link a
 - If the FrankX address cannot be reached at all, that route answers 500 without a message instead of its own 502.
 - The privacy page says no analytics provider is active. That stops being true if the Datadog build variables are set.
 - `loop-blueprint.png` and `reality-spec.png` in `public/images` weigh 608 and 447 KB.
+
+## Review findings
+
+26 December 2026.
+
+- **Fixed: a replaced public picture stayed old.** Resized files are cached for a year, and a picture in `public` kept one address. The address now carries a fingerprint of its content, for example `/_next/static/resized/1080-c5f449e373/images/imaginal-threshold.webp.webp`. Imported pictures already had one in their name.
+- **Not reproduced: `/waitlist` without the configured headers.** Under `wrangler dev` 4.177.0 the 308 from `_redirects` carries every header from the `/*` rule in `_headers`, so the code is unchanged. Cloudflare's documentation could not be reached from this container; check the answer again on the `workers.dev` address.

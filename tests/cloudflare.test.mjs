@@ -45,3 +45,15 @@ test('the Worker answers its two routes like Next and leaves the rest to the sta
   assert.equal((await send('/api/waitlist')).status, 405)
   assert.equal((await send('/api/waitlist', { method: 'POST', body: '{}' })).status, 500)
 })
+
+test('a resized public picture gets a new address when its content changes', async () => {
+  const address = async (fingerprint) => {
+    process.env.NEXT_PUBLIC_PICTURE_FINGERPRINTS = JSON.stringify({ '/images/a.png': fingerprint })
+    const { default: loader } = await import(`../cloudflare/image-loader.ts?${fingerprint}`)
+    delete process.env.NEXT_PUBLIC_PICTURE_FINGERPRINTS
+    return loader({ src: '/images/a.png', width: 640 })
+  }
+  assert.equal(await address('aaaa'), '/_next/static/resized/640-aaaa/images/a.png.webp')
+  assert.notEqual(await address('bbbb'), await address('aaaa'))
+  assert.match(await read('scripts/build-cloudflare.mjs'), /NEXT_PUBLIC_PICTURE_FINGERPRINTS/)
+})

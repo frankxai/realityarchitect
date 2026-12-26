@@ -1,5 +1,6 @@
 // Static export for Cloudflare Workers assets. Vercel keeps using `pnpm build`.
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, globSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
@@ -23,13 +24,20 @@ writeFileSync('cloudflare/files.generated.mjs', `export default ${JSON.stringify
 const typecheck = run(['tsc', '--noEmit'])
 if (typecheck !== 0) process.exit(typecheck)
 
+const fingerprints = Object.fromEntries(
+  globSync('public/**/*.{avif,gif,jpeg,jpg,png,webp}').map((file) => [
+    file.replaceAll('\\', '/').slice('public'.length),
+    createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10),
+  ]),
+)
+
 // 2. The export refuses route handlers that answer POST; cloudflare/worker.ts serves those. Next ignores folders that
 // start with an underscore, so app/api is renamed for the export only and always put back.
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => {})
 let build
 renameSync('app/api', 'app/_api')
 try {
-  build = run(['next', 'build'], { STATIC_EXPORT: '1' })
+  build = run(['next', 'build'], { STATIC_EXPORT: '1', NEXT_PUBLIC_PICTURE_FINGERPRINTS: JSON.stringify(fingerprints) })
 } finally {
   renameSync('app/_api', 'app/api')
 }
@@ -39,7 +47,7 @@ if (build !== 0) process.exit(build)
 const sharp = createRequire(createRequire(import.meta.url).resolve('next/package.json'))('sharp')
 const wanted = new Map()
 for (const page of globSync('out/**/*.html')) {
-  for (const [url, width, name] of readFileSync(page, 'utf8').matchAll(/\/_next\/static\/resized\/(\d+)(\/[^"\s,&]+)\.webp/g)) wanted.set(url, { width: Number(width), name })
+  for (const [url, width, name] of readFileSync(page, 'utf8').matchAll(/\/_next\/static\/resized\/(\d+)(?:-[0-9a-f]+)?(\/[^"\s,&]+)\.webp/g)) wanted.set(url, { width: Number(width), name })
 }
 for (const [url, { width, name }] of wanted) {
   const source = [`out/_next/static${name}`, `out${name}`].find((file) => existsSync(file))
