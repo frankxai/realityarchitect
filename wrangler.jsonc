@@ -1,0 +1,22 @@
+{
+  // Cloudflare serves the static export from ./out; only /api/* and trailing slashes run Worker code.
+  // Workers Builds: build command `pnpm run build:cloudflare`, deploy command `npx wrangler@4.177.0 deploy`.
+  // No secrets or variables are needed. See docs/cloudflare-move.md.
+  "name": "realityarchitect",
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // next/server (NextResponse in the waitlist route) reads __dirname as it loads; Workers has none.
+  "define": { "__dirname": "'/'" },
+  "alias": { "node:fs": "./cloudflare/files.ts" },
+  "workers_dev": true,
+  // Variables set in the dashboard survive a deploy.
+  "keep_vars": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*", "/*/"]
+  }
+}
