@@ -1,0 +1,34 @@
+# Cloudflare Workers static assets headers. Mirrors headers() in next.config.mjs, which Next ignores under
+# output: export. tests/cloudflare.test.mjs fails if the two drift apart. scripts/build-cloudflare.mjs copies this
+# file to out/_headers.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=63072000
+
+# Hashed build output never changes under the same URL.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The export writes only the bodies of these routes, so their headers are repeated here.
+/sw.js
+  Content-Type: text/javascript; charset=utf-8
+  Cache-Control: no-cache
+/agents.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+/.well-known/agent.json
+  Cache-Control: public, max-age=3600
+/apple-icon
+  Content-Type: image/png
+/opengraph-image
+  Content-Type: image/png
+/pwa-icon/192
+  Content-Type: image/png
+/pwa-icon/512
+  Content-Type: image/png
+/pwa-icon/maskable
+  Content-Type: image/png

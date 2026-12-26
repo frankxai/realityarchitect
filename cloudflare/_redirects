@@ -1,0 +1,2 @@
+# next.config.mjs redirects(), which the export ignores. tests/cloudflare.test.mjs keeps them equal.
+/waitlist /apply 308

@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 
+export const dynamic = 'force-static'
+
 /** Makes the site installable as an app that opens on the Studio, on phones and desktops, with no app store. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
