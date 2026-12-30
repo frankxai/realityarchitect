@@ -24,6 +24,7 @@ export function GET() {
         llmsFullTxt: `${site.url}/llms-full.txt`,
         standard: `${site.url}/standard`,
         mcpEndpoint: `${site.url}/api/mcp`,
+        agentCard: `${site.url}/.well-known/agent-card.json`,
       },
       surfaces: {
         home: site.url,

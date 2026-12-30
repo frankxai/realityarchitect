@@ -11,6 +11,7 @@ test('/agents.md and /.well-known/agent.json routes expose canonical AX discover
   assert.match(agentsMd, /text\/markdown; charset=utf-8/)
   assert.match(agentsMd, /\/llms\.txt/)
   assert.match(agentsMd, /\/\.well-known\/agent\.json/)
+  assert.match(agentsMd, /\/\.well-known\/agent-card\.json/)
   assert.match(agentsMd, /\/standard/)
   assert.match(agentsMd, /\/studio/)
   assert.match(agentJson, /starlight\.agent\.v1/)
@@ -30,6 +31,7 @@ test('every path the agent surface advertises resolves to a route or a public fi
     '/llms.txt',
     '/llms-full.txt',
     '/.well-known/agent.json',
+    '/.well-known/agent-card.json',
     '/agents.md',
     '/standard',
     '/method',
