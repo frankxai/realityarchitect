@@ -27,15 +27,15 @@ Agent Charter: https://github.com/frankxai/realityarchitect/blob/main/standard/A
 
 ## Key pages
 
-- The Method: https://www.realityarchitect.ai/method
-- The reality.md standard: https://www.realityarchitect.ai/standard
-- The Architect Assessment (find your gap): https://www.realityarchitect.ai/assess
-- Reality Studio (the daily practice, local to the device): https://www.realityarchitect.ai/studio
-- The Library (Reality Theory and the honest canon): https://www.realityarchitect.ai/library
-- The Imaginal Act (one authored scene, one verifiable act): https://www.realityarchitect.ai/threshold
-- Start Here: https://www.realityarchitect.ai/start
-- Expanded discovery document: https://www.realityarchitect.ai/llms-full.txt
-- Source + forkable templates: https://github.com/frankxai/realityarchitect
+- [The Method](https://www.realityarchitect.ai/method) — the five moves of the Architect's Loop
+- [The reality.md standard](https://www.realityarchitect.ai/standard) — the open person-level memory file and Agent Charter
+- [The Architect Assessment](https://www.realityarchitect.ai/assess) — find your gap, run locally in the browser
+- [Reality Studio](https://www.realityarchitect.ai/studio) — the daily practice, local to the device
+- [The Library](https://www.realityarchitect.ai/library) — Reality Theory and the honest canon
+- [The Imaginal Act](https://www.realityarchitect.ai/threshold) — one authored scene, one verifiable act
+- [Start Here](https://www.realityarchitect.ai/start)
+- [Expanded discovery document](https://www.realityarchitect.ai/llms-full.txt) — full section detail
+- [Source and forkable templates](https://github.com/frankxai/realityarchitect)
 
 ## Principles
 
