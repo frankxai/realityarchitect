@@ -35,6 +35,11 @@ test('the Worker answers its two routes like Next and leaves the rest to the sta
   assert.equal(slash.headers.get('location'), '/api/waitlist?a=1')
   assert.equal((await send('//evil.example/')).headers.get('location'), '/evil.example')
 
+  const waitlist = await send('/waitlist?src=home')
+  assert.equal(waitlist.status, 308)
+  assert.equal(waitlist.headers.get('location'), '/apply?src=home')
+  for (const { key, value } of headers) assert.equal(waitlist.headers.get(key), value)
+
   const echoed = await send('/api/mcp', { method: 'POST', body: 'hello' })
   assert.equal(await echoed.text(), 'hello')
   for (const { key, value } of headers) assert.equal(echoed.headers.get(key), value)

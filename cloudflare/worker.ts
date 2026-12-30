@@ -28,7 +28,12 @@ const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname, search } = new URL(request.url)
     let response: Response
-    if (pathname.length > 1 && pathname.endsWith('/')) {
+    const REDIRECTS: Record<string, string> = { '/waitlist': '/apply' }
+    if (Object.hasOwn(REDIRECTS, pathname)) {
+      // next.config.mjs redirects answered here so they carry the same security headers as every
+      // other answer; wrangler run_worker_first lists /waitlist so the Worker runs before _redirects.
+      response = new Response(null, { status: 308, headers: { Location: `${REDIRECTS[pathname]}${search}` } })
+    } else if (pathname.length > 1 && pathname.endsWith('/')) {
       // Next answers a trailing slash with a 308, which keeps the method and the body of a sign-up.
       const target = `/${pathname.replace(/^\/+|\/+$/g, '')}`
       response = new Response(null, { status: 308, headers: { Location: `${target}${search}` } })
