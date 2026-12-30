@@ -13,7 +13,6 @@ const AGENTS_MD = `# Reality Architect — Agent Surface Guide (AX)
 - [\`/llms.txt\`](${site.url}/llms.txt) — Concise machine-readable overview of the Architect's Loop, \`reality.md\`, and public pages.
 - [\`/llms-full.txt\`](${site.url}/llms-full.txt) — Expanded machine-readable documentation.
 - [\`/.well-known/agent.json\`](${site.url}/.well-known/agent.json) — Structured discovery descriptor for browser-local storage, open MIT templates, and endpoints.
-- [\`/.well-known/agent-card.json\`](${site.url}/.well-known/agent-card.json) — A2A 1.0 Agent Card: agent identity, skills, and the MCP interface.
 - [\`/api/mcp\`](${site.url}/api/mcp) — MCP server endpoint.
 - [\`/standard\`](${site.url}/standard) — Specification for \`~/reality.md\`, \`~/soul.md\`, and the Agent Charter.
 

@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { renderRobotsTxt, renderLlmsTxt, llmsLinkTags, renderAiCatalog, jsonLdGraph, answerBlock, answerDataModule, renderServerCard, renderAgentCard } from '../ax/render/index.mjs'
+import { renderRobotsTxt, renderLlmsTxt, llmsLinkTags, renderAiCatalog, jsonLdGraph, answerBlock, answerDataModule, renderServerCard } from '../ax/render/index.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const m = JSON.parse(readFileSync(join(ROOT, 'ax', 'site.json'), 'utf8'))
@@ -21,8 +21,6 @@ const targets = {
   'components/ax/ax-data.ts': answerDataModule(m),
 }
 if (card) targets['public/.well-known/mcp/server-card.json'] = JSON.stringify(card, null, 2) + '\n'
-const agentCard = renderAgentCard(m)
-if (agentCard) targets['public/.well-known/agent-card.json'] = JSON.stringify(agentCard, null, 2) + '\n'
 
 const drift = []
 for (const [rel, body] of Object.entries(targets)) {

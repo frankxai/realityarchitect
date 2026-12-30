@@ -34,13 +34,6 @@
       "description": "Auth: none"
     },
     {
-      "type": "application/json",
-      "rel": "agent-card",
-      "href": "https://www.realityarchitect.ai/.well-known/agent-card.json",
-      "title": "A2A agent card",
-      "description": "Agent identity, skills and the MCP interface."
-    },
-    {
       "type": "application/xml",
       "rel": "sitemap",
       "href": "https://www.realityarchitect.ai/sitemap.xml",

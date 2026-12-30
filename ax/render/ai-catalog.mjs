@@ -29,9 +29,6 @@ export function renderAiCatalog(manifest) {
   if (agent.mcp) {
     resources.push({ type: 'application/mcp+json', rel: 'mcp', href: abs(m, agent.mcp), title: 'MCP endpoint', description: `Auth: ${agent.auth || 'none'}` })
   }
-  if (agent.mcp && agent.actions?.length) {
-    resources.push({ type: 'application/json', rel: 'agent-card', href: `${m.canonical}/.well-known/agent-card.json`, title: 'A2A agent card', description: 'Agent identity, skills and the MCP interface.' })
-  }
   if (agent.openapi) {
     resources.push({ type: 'application/vnd.oai.openapi+json', rel: 'service-desc', href: abs(m, agent.openapi), title: 'OpenAPI', description: 'Machine-readable API contract.' })
   }

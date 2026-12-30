@@ -9,9 +9,6 @@ estate root for the rules and their evidence.
 - `app\robots.ts` already exists; check it against AX-F1 (a specific GPTBot group overrides the wildcard).
 - `public/.well-known/ai-catalog.json` lists every agent-facing resource.
 - `public/.well-known/mcp/server-card.json` declares the act surface and its tools.
-- `public/.well-known/agent-card.json` is the A2A 1.0 Agent Card: the same four skills,
-  with the MCP endpoint declared as the interface (custom binding `MCP`, no A2A JSON-RPC
-  endpoint is claimed).
 - `components/ax/AxAnswerBlock.tsx` exports the visible facts block and the JSON-LD.
 
 ## What a human must still do
