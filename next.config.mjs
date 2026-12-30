@@ -1,7 +1,14 @@
 import createMDX from '@next/mdx'
 
+// scripts/build-cloudflare.mjs sets STATIC_EXPORT=1; Vercel never does. The script type-checks the repository itself,
+// because app/api is out of place while the export runs.
+const staticExport = process.env.STATIC_EXPORT === '1'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(staticExport
+    ? { output: 'export', typescript: { ignoreBuildErrors: true }, images: { loader: 'custom', loaderFile: './cloudflare/image-loader.ts' } }
+    : {}),
   pageExtensions: ['ts', 'tsx', 'mdx'],
   experimental: { mdxRs: true },
   poweredByHeader: false,

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { site } from '@/lib/site'
 
+export const dynamic = 'force-static'
+
 const AI_SEARCH_BOTS = [
   'OAI-SearchBot',
   'ChatGPT-User',
