@@ -26,7 +26,9 @@ export function Footer() {
           <span>© {new Date().getFullYear()} {site.name}. Built by {site.author}.</span>
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <Link href="/privacy" className="text-ink hover:text-accent">Privacy &amp; data boundary</Link>
-          <a href="mailto:frank@frankx.ai?subject=Reality%20Architect%20support" className="text-ink hover:text-accent">Support</a>
+            <Link href="/terms" className="text-ink hover:text-accent">Terms</Link>
+            <Link href="/refund" className="text-ink hover:text-accent">Refund policy</Link>
+            <a href="mailto:frank@frankx.ai?subject=Reality%20Architect%20support" className="text-ink hover:text-accent">Support</a>
             <span>The method is open source (MIT). Fork it, ship it, make it yours.</span>
           </span>
         </div>
